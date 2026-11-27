@@ -31,13 +31,13 @@
     <meta property="og:title" content="From Clouds, the Piece You Are, Never Rains — Hossein Askari">
     <meta property="og:description" content="A poem.">
     <meta property="og:url" content="https://theartificialself.com/projects/from-clouds.html">
-    <meta property="og:image" content="https://theartificialself.com/data/svg/from-clouds.svg">
+    <meta property="og:image" content="https://theartificialself.com/data/images/from_clouds/plate_01.webp">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="From Clouds, the Piece You Are, Never Rains — Hossein Askari">
     <meta name="twitter:description" content="A poem.">
-    <meta name="twitter:image" content="https://theartificialself.com/data/svg/from-clouds.svg">
+    <meta name="twitter:image" content="https://theartificialself.com/data/images/from_clouds/plate_01.webp">
 
     <style>
         :root {
@@ -45,7 +45,6 @@
             --paper: #ffffff;
             --rule: #000000;
             --hair: 1px;
-            --bg-canvas: #f8f6f1;
             --mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', 'Courier New', monospace;
             --sans: 'Helvetica Neue', Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
         }
@@ -56,11 +55,15 @@
             box-shadow: none !important;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         html, body {
             margin: 0;
             background: var(--paper);
             color: var(--ink);
-            overflow-x: hidden;
+            overflow-x: clip;
             width: 100%;
         }
 
@@ -192,22 +195,12 @@
         }
 
         .project-lead {
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 600;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            margin-bottom: 24px;
-            opacity: 0.8;
-        }
-
-        .curatorial-note {
-            border-left: 2px solid var(--rule);
-            padding: 8px 16px;
-            margin: 0 0 32px;
-            font-size: 12px;
-            line-height: 1.6;
-            opacity: 0.85;
-            background: #fafafa;
+            margin-bottom: 28px;
+            opacity: 0.7;
         }
 
         /* Quick Jump Navigation Bar */
@@ -215,10 +208,10 @@
             display: grid;
             grid-template-columns: repeat(6, 1fr);
             border: var(--hair) solid var(--rule);
-            margin-bottom: 28px;
+            margin-bottom: 24px;
             font-size: 10px;
             text-transform: uppercase;
-            letter-spacing: 0.08em;
+            letter-spacing: 0.06em;
             background: #fafafa;
         }
 
@@ -260,9 +253,26 @@
             border: var(--hair) solid var(--rule);
             background: var(--paper);
             margin-bottom: 40px;
+            width: 100%;
+            position: relative;
+        }
+
+        /* Wide Mode: breaks cleanly out of the 1100px dossier column without transform (preserves sticky bar) */
+        .viewer-workbench.mode-wide {
+            width: min(1680px, calc(100vw - 32px));
+            margin-left: calc(50% - min(840px, 50vw - 16px));
+        }
+
+        /* 100% Native Scale Mode: full viewport window with 3000px scrollable canvas */
+        .viewer-workbench.mode-full {
+            width: calc(100vw - 32px);
+            margin-left: calc(50% - 50vw + 16px);
         }
 
         .workbench-bar {
+            position: sticky;
+            top: 44px;
+            z-index: 40;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -306,45 +316,70 @@
             color: var(--paper);
         }
 
-        /* The Visual Container */
+        /* Stage & Plates */
         .collage-stage-container {
             position: relative;
             width: 100%;
             background: #ffffff;
             overflow-x: auto;
-            text-align: center;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .viewer-workbench.mode-full .collage-stage-container {
+            cursor: grab;
+        }
+
+        .viewer-workbench.mode-full .collage-stage-container.dragging {
+            cursor: grabbing;
+            user-select: none;
         }
 
         .collage-stage {
-            position: relative;
-            display: inline-block;
             width: 100%;
-            max-width: 100%;
-            transition: max-width 0.2s ease;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            padding: 20px;
+            background: #ffffff;
         }
 
-        .collage-stage img {
+        .viewer-workbench.mode-full .collage-stage {
+            width: 3040px;
+            max-width: none;
+        }
+
+        .plate-card {
+            border: var(--hair) solid var(--rule);
+            background: #f6f4ef;
+            scroll-margin-top: 96px;
+        }
+
+        .plate-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 8px 14px;
+            background: #ffffff;
+            border-bottom: var(--hair) solid var(--rule);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+        }
+
+        .plate-tags {
+            opacity: 0.7;
+            letter-spacing: 0.06em;
+        }
+
+        .plate-card img {
             width: 100%;
             height: auto;
             display: block;
-            image-rendering: -webkit-optimize-contrast;
         }
-
-        /* Anchor Markers for Each Plate (Percentage-based relative to total 18500 height) */
-        .plate-anchor {
-            position: absolute;
-            left: 0;
-            width: 100%;
-            height: 1px;
-            pointer-events: none;
-            visibility: hidden;
-        }
-        #plate-1 { top: 0.2%; }
-        #plate-2 { top: 16.7%; }
-        #plate-3 { top: 33.3%; }
-        #plate-4 { top: 49.8%; }
-        #plate-5 { top: 66.4%; }
-        #plate-6 { top: 82.9%; }
 
         /* Telemetry Status Bar */
         .telemetry-footer-bar {
@@ -405,6 +440,9 @@
         }
 
         @media (max-width: 640px) {
+            .dossier-wrap { padding: 24px 12px 80px; }
+            .collage-stage { padding: 10px; gap: 18px; }
+            .workbench-bar { top: 38px; padding: 8px 10px; }
             .pager { display: flex; flex-direction: column; margin-top: 40px; }
             .pager a, .pager div {
                 border-right: none;
@@ -479,52 +517,87 @@
         <h1 class="project-title">From Clouds, the Piece You Are, Never Rains</h1>
         <div class="project-lead">A poem.</div>
 
-        <div class="curatorial-note">
-            A concrete poetry sheet constructed by extracting typography and letter cutouts from hundreds of scanned underground counterculture zines sourced from the Internet Archive, paired with imagery classified and tagged by deep object detection models. The entire spatial composition is rendered as a continuous 3,000 &times; 18,500 px vector sheet spanning six plates.
-        </div>
-
         <!-- Plate Quick Jump Bar -->
         <nav class="plate-jump-bar" aria-label="Plate Jump Navigation">
-            <a href="#plate-1">Plate I &bull; [Person 0.76]</a>
+            <a href="#plate-1">Plate I &bull; [Person / Hand]</a>
             <a href="#plate-2">Plate II &bull; [Clock 0.80]</a>
-            <a href="#plate-3">Plate III &bull; [Person 0.35]</a>
-            <a href="#plate-4">Plate IV &bull; [Mirror 0.69]</a>
-            <a href="#plate-5">Plate V &bull; [Cup &amp; House]</a>
+            <a href="#plate-3">Plate III &bull; [Person / Mirror]</a>
+            <a href="#plate-4">Plate IV &bull; [Cup / House]</a>
+            <a href="#plate-5">Plate V &bull; [Photograph]</a>
             <a href="#plate-6">Plate VI &bull; [Dog 0.37]</a>
         </nav>
 
         <!-- Interactive Workbench Viewer -->
-        <div class="viewer-workbench">
+        <div class="viewer-workbench" id="viewer-workbench">
             <div class="workbench-bar">
-                <div>
-                    <strong>EXHIBITION VIEWPORT</strong> // 3,000 &times; 18,500 PX
+                <div id="scale-status">
+                    <strong>EXHIBITION VIEWPORT</strong> // 6 PLATES &bull; 3,000 &times; 3,000 PX
                 </div>
                 <div class="workbench-actions">
-                    <button class="btn-view active" id="btn-fit">Fit Column</button>
-                    <button class="btn-view" id="btn-wide">Wide Mode (1400px)</button>
-                    <button class="btn-view" id="btn-full">100% Native Scale</button>
-                    <a href="../data/svg/from_clouds_full_page.svg" target="_blank" class="btn-view">[ Raw SVG (11.5 MB) ↗ ]</a>
+                    <button type="button" class="btn-view active" id="btn-fit">Fit Column</button>
+                    <button type="button" class="btn-view" id="btn-wide">Wide Mode</button>
+                    <button type="button" class="btn-view" id="btn-full">100% Native (3000px)</button>
+                    <a href="../data/svg/from_clouds_full_page.svg" target="_blank" class="btn-view">[ Raw SVG (11.5 MB) &#8599; ]</a>
                 </div>
             </div>
 
             <div class="collage-stage-container" id="stage-container">
                 <div class="collage-stage" id="collage-stage">
-                    <!-- Anchor Navigation Elements -->
-                    <div id="plate-1" class="plate-anchor"></div>
-                    <div id="plate-2" class="plate-anchor"></div>
-                    <div id="plate-3" class="plate-anchor"></div>
-                    <div id="plate-4" class="plate-anchor"></div>
-                    <div id="plate-5" class="plate-anchor"></div>
-                    <div id="plate-6" class="plate-anchor"></div>
 
-                    <!-- The 11.5 MB Full-Scale Master Vector Artwork -->
-                    <img id="master-svg" src="../data/svg/from_clouds_full_page.svg" alt="From Clouds, the Piece You Are, Never Rains — Full Vector Sheet">
+                    <article class="plate-card" id="plate-1">
+                        <div class="plate-header">
+                            <span>Plate I / VI</span>
+                            <span class="plate-tags">[person 0.76] &middot; [hand 0.36]</span>
+                        </div>
+                        <img src="../data/images/from_clouds/plate_01.webp" width="3000" height="3000" fetchpriority="high" alt="From Clouds, the Piece You Are, Never Rains — Plate I">
+                    </article>
+
+                    <article class="plate-card" id="plate-2">
+                        <div class="plate-header">
+                            <span>Plate II / VI</span>
+                            <span class="plate-tags">[clock 0.80]</span>
+                        </div>
+                        <img src="../data/images/from_clouds/plate_02.webp" width="3000" height="3000" loading="lazy" decoding="async" alt="From Clouds, the Piece You Are, Never Rains — Plate II">
+                    </article>
+
+                    <article class="plate-card" id="plate-3">
+                        <div class="plate-header">
+                            <span>Plate III / VI</span>
+                            <span class="plate-tags">[person 0.35] &middot; [mirror 0.69]</span>
+                        </div>
+                        <img src="../data/images/from_clouds/plate_03.webp" width="3000" height="3000" loading="lazy" decoding="async" alt="From Clouds, the Piece You Are, Never Rains — Plate III">
+                    </article>
+
+                    <article class="plate-card" id="plate-4">
+                        <div class="plate-header">
+                            <span>Plate IV / VI</span>
+                            <span class="plate-tags">[cup 0.38] &middot; [house 0.30]</span>
+                        </div>
+                        <img src="../data/images/from_clouds/plate_04.webp" width="3000" height="3000" loading="lazy" decoding="async" alt="From Clouds, the Piece You Are, Never Rains — Plate IV">
+                    </article>
+
+                    <article class="plate-card" id="plate-5">
+                        <div class="plate-header">
+                            <span>Plate V / VI</span>
+                            <span class="plate-tags">[photograph 0.44]</span>
+                        </div>
+                        <img src="../data/images/from_clouds/plate_05.webp" width="3000" height="3000" loading="lazy" decoding="async" alt="From Clouds, the Piece You Are, Never Rains — Plate V">
+                    </article>
+
+                    <article class="plate-card" id="plate-6">
+                        <div class="plate-header">
+                            <span>Plate VI / VI</span>
+                            <span class="plate-tags">[dog 0.37]</span>
+                        </div>
+                        <img src="../data/images/from_clouds/plate_06.webp" width="3000" height="3000" loading="lazy" decoding="async" alt="From Clouds, the Piece You Are, Never Rains — Plate VI">
+                    </article>
+
                 </div>
             </div>
 
             <div class="telemetry-footer-bar">
-                <div>Vector Canvas: 3,000 &times; 18,500 Units &bull; 6 Plates</div>
-                <div>Source Material: Internet Archive Open Zine Corpus &bull; YOLO Object Detection Bounding Boxes</div>
+                <div>Word &amp; Letter Cutouts Extracted from Hundreds of Scanned Internet Archive Zines</div>
+                <div>Object-Detection Tagged Zine Imagery &bull; 6 Plates (3,000 &times; 3,000 px)</div>
             </div>
         </div>
 
@@ -555,32 +628,75 @@
         setInterval(updateClock, 1000);
         updateClock();
 
-        // Scale toggles
-        const stage = document.getElementById('collage-stage');
+        // Exhibition Viewport Scale Modes
+        const workbench = document.getElementById('viewer-workbench');
+        const container = document.getElementById('stage-container');
+        const scaleStatus = document.getElementById('scale-status');
         const btnFit = document.getElementById('btn-fit');
         const btnWide = document.getElementById('btn-wide');
         const btnFull = document.getElementById('btn-full');
 
         function setScale(mode) {
+            workbench.classList.remove('mode-wide', 'mode-full');
             btnFit.classList.remove('active');
             btnWide.classList.remove('active');
             btnFull.classList.remove('active');
 
             if (mode === 'fit') {
-                stage.style.maxWidth = '100%';
                 btnFit.classList.add('active');
+                scaleStatus.innerHTML = '<strong>EXHIBITION VIEWPORT</strong> // FIT COLUMN &bull; 6 PLATES';
+                container.scrollLeft = 0;
             } else if (mode === 'wide') {
-                stage.style.maxWidth = '1400px';
+                workbench.classList.add('mode-wide');
                 btnWide.classList.add('active');
+                scaleStatus.innerHTML = '<strong>EXHIBITION VIEWPORT</strong> // WIDE MODE (FULL BLEED) &bull; 6 PLATES';
+                container.scrollLeft = 0;
             } else if (mode === 'full') {
-                stage.style.maxWidth = '3000px';
+                workbench.classList.add('mode-full');
                 btnFull.classList.add('active');
+                scaleStatus.innerHTML = '<strong>EXHIBITION VIEWPORT</strong> // 100% NATIVE 3000PX (DRAG TO PAN)';
+                requestAnimationFrame(() => {
+                    container.scrollLeft = Math.max(0, (container.scrollWidth - container.clientWidth) / 2);
+                });
             }
         }
 
         btnFit.addEventListener('click', () => setScale('fit'));
         btnWide.addEventListener('click', () => setScale('wide'));
         btnFull.addEventListener('click', () => setScale('full'));
+
+        // Click-and-drag horizontal pan in 100% Native Scale mode
+        let isDragging = false;
+        let startX = 0;
+        let scrollStart = 0;
+
+        container.addEventListener('mousedown', (e) => {
+            if (!workbench.classList.contains('mode-full')) return;
+            isDragging = true;
+            startX = e.pageX - container.offsetLeft;
+            scrollStart = container.scrollLeft;
+            container.classList.add('dragging');
+            e.preventDefault();
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            const x = e.pageX - container.offsetLeft;
+            container.scrollLeft = scrollStart - (x - startX);
+        });
+
+        window.addEventListener('mouseup', () => {
+            if (!isDragging) return;
+            isDragging = false;
+            container.classList.remove('dragging');
+        });
+
+        // Escape key resets to Fit Column
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !btnFit.classList.contains('active')) {
+                setScale('fit');
+            }
+        });
     </script>
 
 </body>
