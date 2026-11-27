@@ -1054,5 +1054,49 @@
       }
     ],
     "numbered": false
+  },
+  "from-clouds": {
+    "palette": [
+      "#111111",
+      "#f6f4ef"
+    ],
+    "layers": [
+      {
+        "kind": "stripes",
+        "ang": 0,
+        "width": 2,
+        "gap": 18,
+        "opacity": 0.8
+      },
+      {
+        "kind": "dots",
+        "dot": 4,
+        "spacing": 14,
+        "inset": [
+          60,
+          60,
+          60,
+          60
+        ],
+        "opacity": 0.85
+      },
+      {
+        "kind": "rings",
+        "cx": 300,
+        "cy": 260,
+        "count": 18,
+        "spacing": 12,
+        "opacity": 0.75
+      },
+      {
+        "kind": "disc",
+        "cx": 380,
+        "cy": 360,
+        "r": 180,
+        "opacity": 0.85,
+        "blend": "difference"
+      }
+    ],
+    "numbered": false
   }
 }

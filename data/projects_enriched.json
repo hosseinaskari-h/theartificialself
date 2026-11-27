@@ -338,5 +338,21 @@
     "displayId": "—",
     "numbered": false,
     "svg": "data/svg/down-in-the-valley.svg"
+  },
+  {
+    "id": "from-clouds",
+    "name": "FROM CLOUDS, THE PIECE YOU ARE, NEVER RAINS",
+    "img": "data/svg/from-clouds.svg",
+    "desc": "A poem.",
+    "dream": "Word and letter cutouts extracted from hundreds of scanned zines from the Internet Archive, paired with computer-vision tagged artifacts.",
+    "full": "<h1>From Clouds, the Piece You Are, Never Rains</h1>\n    <p><a href=\"projects/from-clouds.html\">[OPEN FULL CONCRETE POEM]</a></p>",
+    "slug": "from-clouds",
+    "year": "2026",
+    "category": "essays",
+    "medium": "Concrete Poetry · Zine Cutout Collage",
+    "spec": "Internet Archive Zines · Object Detection",
+    "displayId": "—",
+    "numbered": false,
+    "svg": "data/svg/from-clouds.svg"
   }
 ]
